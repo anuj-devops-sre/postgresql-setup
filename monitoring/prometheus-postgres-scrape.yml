@@ -1,0 +1,10 @@
+# Add this scrape config to your existing prometheus.yml
+
+scrape_configs:
+  - job_name: 'postgres-primary-replica'
+    static_configs:
+      - targets:
+          - '<primary_ip>:9187'
+          - '<replica_ip>:9187'
+        labels:
+          cluster: 'postgres-prod'
